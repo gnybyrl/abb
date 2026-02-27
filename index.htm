@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="tab">
+            <h1>İndi hesablayın</h1>
+            <button onclick="showKredit()" id="kreditBtn" class="active">Kredit</button>
+            <button onclick="showDepozit()" id="depozitBtn">Depozit</button>
+        </div>
+        <div id="kredit">
+            <div class="sol">
+                <div class="rangeler">
+                    <div class="top">
+                        <label>Məbləğ</label>
+                        <span class="value" id="kreditMebleg">5000 ₼</span>
+                    </div>
+                    <input type="range" class="range" min="300" max="50000" oninput="meblegDeyisK(this.value)" />
+                    <div class="maxmin">
+                        <span class="rangeQiymetleri">300 ₼</span>
+                        <span class="rangeQiymetleri">50000 ₼</span>
+                    </div>
+                </div>
+
+                <div class="rangeler">
+                    <div class="top">
+                        <label>Müddət
+                        </label>
+                        <span class="value" id="kreditMuddet">12 ay</span>
+                    </div>
+                    <input type="range" class="range" min="3" max="59" oninput="muddetDeyisK(this.value)" />
+                    <div class="maxmin">
+                        <span class="rangeQiymetleri">3 ay</span>
+                        <span class="rangeQiymetleri">59 ay</span>
+                    </div>
+                </div>
+
+                <div class="rangeler">
+                    <div class="top">
+                        <label>Faiz dərəcəsi
+                        </label>
+                        <span class="value" id="kreditFaiz">10.9 %</span>
+                    </div>
+                    <input type="range" class="range" min="10.9" max="37.7" step="0.1" oninput="faizDeyisK(this.value)"  />
+                    <div class="maxmin">
+                        <span class="rangeQiymetleri">10.9 %</span>
+                        <span class="rangeQiymetleri">37.7 %</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="sag">
+                <div class="blue">
+                    <h4>Aylıq kredit ödənişi</h4>
+                    <h2 id="ntcKredit">234576 <span>₼</span></h2>
+                    <button class="dvmBtn">Davam et</button>
+                </div>
+                <h5>İlkin hesablama</h5>
+            </div>
+        </div>
+
+        <!--                       KREDIT BITDI                        -->
+
+
+        <div id="depozit">
+            <div class="sol">
+                <div class="depozitUst">
+                    <div class="zaman">
+                        <button onclick="aylarBtn()">Hər ay</button>
+                        <button onclick="illerBtn()">Hər il</button>
+                    </div>
+                    <div class="currency">
+                        <button onclick="aznBtn()">AZN</button>
+                        <button onclick="usdBtn()">USD</button>
+                    </div>
+                </div>
+                <div class="top">
+                    <label>Məbləğ</label>
+                    <span class="value" id="depozitMebleg">5000 <span id="manat">₼</span></span>
+                </div>
+                <input type="range" class="range" id="rangeD" min="300" max="50000" oninput="meblegDeyisD(this.value)" />
+                <div class="maxmin">
+                    <span class="rangeQiymetleri">300 <span id="manat">₼</span></span>
+                    <span class="rangeQiymetleri">50000 <span id="manat">₼</span></span>
+                </div>
+                <div id="aylar">
+                    <h5>Muddet</h5>
+                    <button>3</button>
+                    <button>6</button>
+                    <button>12</button>
+                    <button>18</button>
+                    <button>24</button>
+                    <button>36</button>
+                </div>
+            </div>
+
+            <div class="sag">
+                <div class="blue">
+                    <h4>Umumi qazanc</h4>
+                    <h2 id="ntcDepozit">234576 <span id="manat">₼</span></h2>
+                    <hr />
+                    <div class="cols">
+                        <div>
+                            <h4>Her ay odenilen faiz</h4>
+                            <h3 id="faizAy">66.7 <span id="manat">₼</span></h3>
+                        </div>
+                        <div>
+                            <h4>Faiz derecesi</h4>
+                            <h3 id="faizDerece">8 <span> %</span></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
